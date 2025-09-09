@@ -18,10 +18,10 @@ html, body {
     font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-// Privacy Mode: force system fonts only
-.apg-privacy html, 
-.apg-privacy body, 
-.apg-privacy * {
+// Privacy Mode: force system fonts only (but exclude icon fonts)
+.apg-privacy html:not(.la):not(.lab):not(.lad):not(.lal):not(.lar):not(.las), 
+.apg-privacy body:not(.la):not(.lab):not(.lad):not(.lal):not(.lar):not(.las), 
+.apg-privacy *:not(.la):not(.lab):not(.lad):not(.lal):not(.lar):not(.las):not([class*="la-"]) {
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
 }
 
