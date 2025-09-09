@@ -7,6 +7,7 @@ export class PrivacyManager {
     init() {
         this.showBadge();
         this.setupToggle();
+        this.setupPrivacyNotification();
         this.cleanUrlIfNeeded();
     }
 
@@ -28,13 +29,49 @@ export class PrivacyManager {
             const on = toggle.checked;
             try {
                 localStorage.setItem('apg_privacy', on ? '1' : '0');
-            } catch (e) { }
-
-            // Reload per applicare completamente le modifiche
-            if (confirm('Privacy mode changed. Reload page to apply all changes?')) {
-                location.reload();
-            }
+            } catch(e) {}
+            
+            // Show custom notification instead of confirm
+            this.showPrivacyNotification();
         });
+    }
+
+    setupPrivacyNotification() {
+        const notification = document.getElementById('privacy-notification');
+        const reloadBtn = document.getElementById('privacy-reload-btn');
+        const dismissBtn = document.getElementById('privacy-dismiss-btn');
+        const deleteBtn = notification?.querySelector('.delete');
+
+        if (!notification) return;
+
+        // Reload button
+        reloadBtn?.addEventListener('click', () => {
+            location.reload();
+        });
+
+        // Dismiss button
+        dismissBtn?.addEventListener('click', () => {
+            this.hidePrivacyNotification();
+        });
+
+        // Delete button (X)
+        deleteBtn?.addEventListener('click', () => {
+            this.hidePrivacyNotification();
+        });
+    }
+
+    showPrivacyNotification() {
+        const notification = document.getElementById('privacy-notification');
+        if (notification) {
+            notification.classList.remove('is-invisible');
+        }
+    }
+
+    hidePrivacyNotification() {
+        const notification = document.getElementById('privacy-notification');
+        if (notification) {
+            notification.classList.add('is-invisible');
+        }
     }
 
     cleanUrlIfNeeded() {
