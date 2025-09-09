@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Secure Password Generator (Free) – Create Strong, Unique Passwords</title>
+  <title>Secure Password Generator (Free) - Create Strong, Unique Passwords</title>
   <meta name="description"
     content="Generate secure passwords and diceware passphrases. Free, offline-capable, privacy-first. Strength meter, entropy, and time-to-crack estimates.">
 
@@ -84,7 +84,8 @@
   </script>
 
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.cookie-script.com https://scripts.simpleanalyticscdn.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data: https://queue.simpleanalyticscdn.com; connect-src 'self' https://queue.simpleanalyticscdn.com;">
+    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.cookie-script.com https://scripts.simpleanalyticscdn.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data: https://queue.simpleanalyticscdn.com; connect-src 'self' https://queue.simpleanalyticscdn.com;"
+    id="csp-meta">
 
   <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico" />
   <link rel="icon" type="image/png" href="images/favicon.png" />
@@ -94,10 +95,6 @@
 
 
   <meta name="theme-color" content="#222222" />
-  <script type="text/javascript" charset="UTF-8"
-    src="https://cdn.cookie-script.com/s/2d57038b0f2ca896ea0cdd9216ae0643.js"></script>
-  <!-- 100% privacy-first analytics -->
-  <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
 
 </head>
 
@@ -311,35 +308,58 @@
                   </label>
                 </div>
               </div>
+
+              <hr>
+
+              <div class="columns">
+                <div class="column py-1">
+                  <label class="checkbox">
+                    <input id="toggle-privacy" type="checkbox" class="setting-element" />
+                    <span class="toggle"></span>
+                    <i class="las la-user-shield mr-1"></i>Privacy Mode
+                  </label>
+                  <p class="help is-size-7 mt-1">
+                    Disables analytics, external fonts, and URL state
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="column is-6 is-offset-1">
           <div class="content">
-            <h1><i class="las la-shield-alt"></i> Secure Password Generator</h1>
+            <h1>
+              <!-- Privacy Badge -->
+              <span>
+                <i class="las la-shield-alt"></i> Secure Password Generator
+              </span>
+              <span id="privacy-badge" class="tag is-success is-light ml-1" style="display:none">
+                <i class="las la-user-shield mr-1"></i>Privacy Mode ON
+              </span>
+            </h1>
             <p class="lead">Stronger passwords, one click away.</p>
             <h3 class="">Why Secure Passwords Matter?</h3>
             <div class="faq-accordion">
               <details>
-                <summary><strong>Keep Hackers Out</strong> – Why does complexity matter?</summary>
+                <summary><strong>Keep Hackers Out</strong> - Why does complexity matter?</summary>
                 <p>Complex passwords dramatically increase the search space, making brute-force attacks computationally
                   expensive.</p>
               </details>
               <details>
-                <summary><strong>Protect Your Data</strong> – What am I protecting?</summary>
+                <summary><strong>Protect Your Data</strong> - What am I protecting?</summary>
                 <p>From personal photos to financial info, strong passwords keep everything secure.</p>
               </details>
               <details>
-                <summary><strong>Prevent Identity Theft</strong> – How do weak passwords expose me?</summary>
+                <summary><strong>Prevent Identity Theft</strong> - How do weak passwords expose me?</summary>
                 <p>Reused or guessable passwords let attackers pivot across services and impersonate you.</p>
               </details>
               <details>
-                <summary><strong>Stay in Control</strong> – Who can access my accounts?</summary>
+                <summary><strong>Stay in Control</strong> - Who can access my accounts?</summary>
                 <p>With strong, unique passwords, only you decide who accesses your accounts.</p>
               </details>
               <details>
-                <summary><strong>Quick analogy</strong> – Is a weak password like a cheap padlock?</summary>
+                <summary><strong>Quick analogy</strong> - Is a weak password like a cheap padlock?</summary>
                 <p>Exactly. A weak password is as useless as a flimsy lock. Choose strength. Stay safe.</p>
               </details>
             </div>
@@ -350,7 +370,7 @@
               <li>Mix <strong>uppercase, lowercase, numbers, and symbols</strong>.</li>
               <li>Avoid <strong>common words or personal info</strong> (no birthdays, names, or "password123").
               </li>
-              <li>Consider using a <strong>passphrase</strong> – four or more random words are easy to remember but
+              <li>Consider using a <strong>passphrase</strong> - four or more random words are easy to remember but
                 hard to crack.</li>
               <li>Use a <strong>password manager</strong> to keep track of your credentials securely.</li>
             </ul>

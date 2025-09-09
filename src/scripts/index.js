@@ -18,6 +18,45 @@ import Password, {
   // SIMILAR_CHARS,
 } from './genearators/password'
 import Passphrase, { PASSPHRASE_WORDLIST } from './genearators/passphrase'
+import { PrivacyManager } from './privacy.js'
+
+// Privacy Mode Bootstrap
+function initPrivacyMode() {
+  let on = false;
+  try {
+    on = localStorage.getItem('apg_privacy') === '1';
+  } catch (e) { }
+
+  window.__APG_PRIVACY__ = on;
+  if (on) document.documentElement.classList.add('apg-privacy');
+}
+
+// Conditional Analytics Loading
+function loadAnalytics() {
+  if (window.__APG_PRIVACY__) return;
+
+  // Cookie Script
+  const s1 = document.createElement('script');
+  s1.type = 'text/javascript';
+  s1.charset = 'UTF-8';
+  s1.src = 'https://cdn.cookie-script.com/s/2d57038b0f2ca896ea0cdd9216ae0643.js';
+  document.head.appendChild(s1);
+
+  // Simple Analytics
+  const s2 = document.createElement('script');
+  s2.async = true;
+  s2.src = 'https://scripts.simpleanalyticscdn.com/latest.js';
+  document.head.appendChild(s2);
+}
+
+function loadWebFonts() {
+  if (window.__APG_PRIVACY__) return;
+  const l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap';
+  l.id = 'webfonts';
+  document.head.appendChild(l);
+}
 
 let availableChars = [];
 
@@ -379,6 +418,18 @@ function initalizePageElements() {
 
 // Init
 function init() {
+  // Initialize Privacy Mode first
+  initPrivacyMode();
+
+  // Load external resources if privacy is OFF
+  if (!window.__APG_PRIVACY__) {
+    loadAnalytics();
+    loadWebFonts();
+  }
+
+  // Initialize Privacy Manager
+  const _privacyManager = new PrivacyManager();
+
   writeWellcomeMessage();
 
   bindEvents();
