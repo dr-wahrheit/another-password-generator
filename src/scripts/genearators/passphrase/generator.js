@@ -9,10 +9,22 @@ export default class Passphrase {
         this.capitalize = capitalize;
     }
 
+    #getRandomInt(max) {
+        const array = new Uint32Array(1);
+        crypto.getRandomValues(array);
+        return array[0] % max;
+    }
+
+    #getRandomFloat() {
+        const array = new Uint32Array(1);
+        crypto.getRandomValues(array);
+        return array[0] / (0xFFFFFFFF + 1);
+    }
+
     generate() {
         let passphrase = [];
         for (let i = 0; i < this.wordCount; i++) {
-            let word = this.wordList[Math.floor(Math.random() * this.wordList.length)];
+            let word = this.wordList[this.#getRandomInt(this.wordList.length)];
             if (this.capitalize) {
                 word = this.#randomCapitalize(word);
             }
@@ -20,7 +32,7 @@ export default class Passphrase {
         }
 
         if (this.includeNumbers) {
-            passphrase.push(Math.floor(Math.random() * 100));
+            passphrase.push(this.#getRandomInt(100));
         }
 
         const passphraseString = passphrase.join(this.separator);
@@ -34,7 +46,7 @@ export default class Passphrase {
     #randomCapitalize(word) {
         return word
             .split('')
-            .map(char => (Math.random() < 0.5 ? char.toUpperCase() : char))
+            .map(char => (this.#getRandomFloat() < 0.5 ? char.toUpperCase() : char))
             .join('');
     }
 }
