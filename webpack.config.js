@@ -1,42 +1,52 @@
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
+const isProduction = process.env.NODE_ENV === 'production';
+
 module.exports = {
-  mode: 'development',
+  mode: isProduction ? 'production' : 'development',
   entry: {
     index: './src/scripts/index.js',
-    // print: './src/scripts/print.js',
   },
   output: {
-    filename: '[name].bundle.js',
+    filename: isProduction ? '[name].[contenthash].js' : '[name].bundle.js',
     path: path.resolve(__dirname, 'dist'),
     assetModuleFilename: 'images/[name][ext][query]',
     clean: true,
   },
-  devtool: 'inline-source-map',
+  devtool: isProduction ? false : 'inline-source-map',
   devServer: {
     static: './dist',
   },
   plugins: [
     new HtmlWebpackPlugin({
-      title: 'Cartello',
-      //   template: 'dist/index.html',
+      title: 'Another Password Generator',
       template: 'src/templates/index.html',
+      minify: isProduction,
     }),
   ],
   optimization: {
     runtimeChunk: 'single',
+    splitChunks: {
+      chunks: 'all',
+      cacheGroups: {
+        vendor: {
+          test: /[\\/]node_modules[\\/]/,
+          name: 'vendors',
+          chunks: 'all',
+        },
+      },
+    },
+    usedExports: true,
+    sideEffects: false,
   },
   module: {
     rules: [
       {
         test: /\.s[ac]ss$/i,
         use: [
-          // Creates `style` nodes from JS strings
           'style-loader',
-          // Translates CSS into CommonJS
           'css-loader',
-          // Compiles Sass to CSS
           {
             loader: 'sass-loader',
             options: {

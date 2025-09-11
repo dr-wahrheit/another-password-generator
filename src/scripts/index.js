@@ -64,6 +64,7 @@ const bodydEl = document.getElementsByTagName('body')[0];
 const pwdGeneratedEl = document.getElementById('pwd-generated');
 const notificationEl = document.getElementById('notification');
 const actionRedoEl = document.getElementById('action-redo');
+const actionCopyToClipboardEl = document.getElementById('action-copy-to-clipboard');
 const notificationDeleteBtnEl = document.querySelector('.notification button.delete');
 const settingsPasswordLengthRangeEl = document.getElementById('settings-password-length-range');
 const settingsPassphraseLengthRangeEl = document.getElementById('settings-passphrase-length-range');
@@ -145,7 +146,11 @@ function showNotification() {
 
 async function copyToClipboard() {
   try {
+    actionCopyToClipboardEl.classList.add('copied');
+    setTimeout(() => actionCopyToClipboardEl.classList.remove('copied'), 320);
+
     await navigator.clipboard.writeText(pwdGeneratedEl.innerText);
+
     if (window.sa_loaded) {
       window.sa_event("password_copied");
     }
@@ -159,7 +164,7 @@ function createPassword() {
   if (availableChars.size === 0) {
     return {
       password: '',
-      strength: 0,
+      strength: { score: 0, crackTime: '0 seconds', feedback: { warning: 'No characters selected' } },
     };
   }
   const passwordLength = getPasswordLength();
@@ -173,7 +178,7 @@ function createPassphrase() {
   const capitalize = settingsPassphraseCapitalizeEl.checked;
   const includeNumbers = settingsPassphraseIncludeNumbersEl.checked;
   const generator = new Passphrase(PASSPHRASE_WORDLIST, passphraseLength, separator, includeNumbers, capitalize);
-  return generator.generate()
+  return generator.generate();
 }
 
 function updatePasswordSettings() {
@@ -323,11 +328,11 @@ function highlightGeneratedPassword() {
 function bindEvents() {
   settingsPasswordLengthRangeEl.addEventListener('input', () => {
     settingsPasswordLengthEl.value = settingsPasswordLengthRangeEl.value;
-    handlePasswordCreation()
+    handlePasswordCreation();
   });
   settingsPassphraseLengthRangeEl.addEventListener('input', () => {
     settingsPassphraseLengthEl.value = settingsPassphraseLengthRangeEl.value;
-    handlePasswordCreation()
+    handlePasswordCreation();
   });
   settingsPassphraseSeparatorEl.addEventListener('keyup', () => {
     handlePasswordCreation();
@@ -350,7 +355,7 @@ function bindEvents() {
 
   actionRedoEl.addEventListener('click', handlePasswordCreation);
 
-  document.getElementById('action-copy-to-clipboard').addEventListener('click', copyToClipboard);
+  actionCopyToClipboardEl.addEventListener('click', copyToClipboard);
 
   for (let el of document.getElementsByClassName('setting-element')) {
     el.addEventListener('change', () => {
@@ -362,7 +367,7 @@ function bindEvents() {
   for (let el of document.getElementsByClassName('setting-pwd-mode')) {
     el.addEventListener('change', () => {
       updatePasswordSettings()
-      handlePasswordCreation()
+      handlePasswordCreation();
     });
   }
 
@@ -398,6 +403,9 @@ function displayPage() {
 }
 
 function handlePasswordCreation() {
+  actionRedoEl.classList.add('spin');
+  setTimeout(() => actionRedoEl.classList.remove('spin'), 480);
+
   if (document.querySelector('#pwd-type-selector-tab li.is-active a').getAttribute('data-type') === 'passphrase') {
     const { passphrase, strength } = createPassphrase();
     pwdGeneratedEl.innerHTML = passphrase;
