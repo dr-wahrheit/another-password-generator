@@ -160,7 +160,7 @@ async function copyToClipboard() {
   }
 }
 
-function createPassword() {
+async function createPassword() {
   if (availableChars.size === 0) {
     return {
       password: '',
@@ -169,16 +169,16 @@ function createPassword() {
   }
   const passwordLength = getPasswordLength();
   const generator = new Password(availableChars, passwordLength);
-  return generator.generate();
+  return await generator.generate();
 }
 
-function createPassphrase() {
+async function createPassphrase() {
   const passphraseLength = getPassphraseLength();
   const separator = getPassphraseSeparator();
   const capitalize = settingsPassphraseCapitalizeEl.checked;
   const includeNumbers = settingsPassphraseIncludeNumbersEl.checked;
   const generator = new Passphrase(PASSPHRASE_WORDLIST, passphraseLength, separator, includeNumbers, capitalize);
-  return generator.generate();
+  return await generator.generate();
 }
 
 function updatePasswordSettings() {
@@ -309,7 +309,7 @@ function togglePwdType(event) {
   document.getElementById(`${type}-settings`).classList.remove('is-hidden');
   event.target.parentElement.classList.add('is-active');
 
-  handlePasswordCreation();
+  handlePasswordCreation().catch(console.error);
 }
 
 // Funzione che riavvia le animazioni in modo affidabile
@@ -328,14 +328,14 @@ function highlightGeneratedPassword() {
 function bindEvents() {
   settingsPasswordLengthRangeEl.addEventListener('input', () => {
     settingsPasswordLengthEl.value = settingsPasswordLengthRangeEl.value;
-    handlePasswordCreation();
+    handlePasswordCreation().catch(console.error);
   });
   settingsPassphraseLengthRangeEl.addEventListener('input', () => {
     settingsPassphraseLengthEl.value = settingsPassphraseLengthRangeEl.value;
-    handlePasswordCreation();
+    handlePasswordCreation().catch(console.error);
   });
   settingsPassphraseSeparatorEl.addEventListener('keyup', () => {
-    handlePasswordCreation();
+    handlePasswordCreation().catch(console.error);
   });
 
   settingsPasswordLengthEl.addEventListener('change', () => {
@@ -346,28 +346,28 @@ function bindEvents() {
       settingsPasswordLengthEl.value = 256;
     }
     settingsPasswordLengthRangeEl.value = settingsPasswordLengthEl.value;
-    handlePasswordCreation();
+    handlePasswordCreation().catch(console.error);
   });
 
   notificationDeleteBtnEl.addEventListener('click', () => {
     notificationEl.classList.add('is-invisible');
   });
 
-  actionRedoEl.addEventListener('click', handlePasswordCreation);
+  actionRedoEl.addEventListener('click', () => handlePasswordCreation().catch(console.error));
 
   actionCopyToClipboardEl.addEventListener('click', copyToClipboard);
 
   for (let el of document.getElementsByClassName('setting-element')) {
     el.addEventListener('change', () => {
       updateAvailableChars();
-      handlePasswordCreation();
+      handlePasswordCreation().catch(console.error);
     });
   }
 
   for (let el of document.getElementsByClassName('setting-pwd-mode')) {
     el.addEventListener('change', () => {
       updatePasswordSettings()
-      handlePasswordCreation();
+      handlePasswordCreation().catch(console.error);
     });
   }
 
@@ -402,20 +402,25 @@ function displayPage() {
   document.body.classList.remove('is-invisible')
 }
 
-function handlePasswordCreation() {
+async function handlePasswordCreation() {
   actionRedoEl.classList.add('spin');
   setTimeout(() => actionRedoEl.classList.remove('spin'), 480);
 
-  if (document.querySelector('#pwd-type-selector-tab li.is-active a').getAttribute('data-type') === 'passphrase') {
-    const { passphrase, strength } = createPassphrase();
-    pwdGeneratedEl.innerHTML = passphrase;
-    setStrength(strength);
-    return;
-  }
+  try {
+    if (document.querySelector('#pwd-type-selector-tab li.is-active a').getAttribute('data-type') === 'passphrase') {
+      const { passphrase, strength } = await createPassphrase();
+      pwdGeneratedEl.innerHTML = passphrase;
+      setStrength(strength);
+      return;
+    }
 
-  const { password, strength } = createPassword();
-  pwdGeneratedEl.innerHTML = password;
-  setStrength(strength);
+    const { password, strength } = await createPassword();
+    pwdGeneratedEl.innerHTML = password;
+    setStrength(strength);
+  } catch (error) {
+    console.error('Error generating password:', error);
+    pwdGeneratedEl.innerHTML = 'Error generating password';
+  }
 }
 
 function initalizePageElements() {
@@ -446,7 +451,7 @@ function init() {
   // Update the AvailableChars array based on the html default
   // and create the first password
   updateAvailableChars();
-  handlePasswordCreation();
+  handlePasswordCreation().catch(console.error);
 
   // Show content only when page is loaded
   displayPage();

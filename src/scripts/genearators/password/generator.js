@@ -6,7 +6,7 @@ export default class Password {
         this.passwordLength = passwordLength;
     }
 
-    generate() {
+    async generate() {
         if (this.availableChars.size === 0) {
             throw new Error('No characters available to generate password');
         }
@@ -20,7 +20,7 @@ export default class Password {
 
         return {
             password,
-            strength: calculateStrength(password),
+            strength: await calculateStrength(password),
         }
     }
 }

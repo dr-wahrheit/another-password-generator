@@ -21,7 +21,7 @@ export default class Passphrase {
         return array[0] / (0xFFFFFFFF + 1);
     }
 
-    generate() {
+    async generate() {
         let passphrase = [];
         for (let i = 0; i < this.wordCount; i++) {
             let word = this.wordList[this.#getRandomInt(this.wordList.length)];
@@ -39,7 +39,7 @@ export default class Passphrase {
 
         return {
             passphrase: passphraseString,
-            strength: calculateStrength(passphraseString),
+            strength: await calculateStrength(passphraseString),
         }
     }
 
