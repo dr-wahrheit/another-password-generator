@@ -1,285 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Secure Password Generator (Free) - Create Strong, Unique Passwords</title><meta name="description" content="Generate secure passwords and diceware passphrases. Free, offline-capable, privacy-first. Strength meter, entropy, and time-to-crack estimates."><meta property="og:type" content="website"/><meta property="og:site_name" content="Secure Password Generator (Free)"><meta property="og:locale" content="en_US"><meta property="og:title" content="Secure Password Generator (Free)"><meta property="og:description" content="Generate strong passwords & passphrases. No login, privacy-first."><meta property="og:url" content="https://password.dr-w.it/"><meta property="og:image" content="https://password.dr-w.it/images/share.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Secure Password Generator (Free)"><meta name="twitter:description" content="Generate strong passwords & passphrases. No login, free, privacy-first."><meta name="twitter:image" content="https://password.dr-w.it/images/share.png"><link rel="canonical" href="https://password.dr-w.it/"><script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Secure Password Generator (Free)",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Web",
+  "isAccessibleForFree": true,
+  "url":"https://password.dr-w.it/",
+  "description":"Generate secure passwords and diceware passphrases. Privacy-first, no registration.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "creator":{"@type":"Organization","name":"dr-w.it"}
+}</script><script type="application/ld+json">{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How are passwords generated?",
+     "acceptedAnswer":{"@type":"Answer","text":"Locally in your browser using the Web Crypto API; nothing is sent to servers."}},
+    {"@type":"Question","name":"Do you store my passwords?",
+     "acceptedAnswer":{"@type":"Answer","text":"No. Nothing is logged or transmitted. Optionally, the app works offline as a PWA."}},
+    {"@type":"Question","name":"What is a passphrase?",
+     "acceptedAnswer":{"@type":"Answer","text":"A sequence of random words (diceware-style) that’s easier to remember and highly secure."}},
+    {"@type":"Question","name":"Why does password complexity matter?",
+     "acceptedAnswer":{"@type":"Answer","text":"Complex passwords dramatically increase the search space, making brute-force attacks computationally expensive."}},
+    {"@type":"Question","name":"What kind of data am I protecting with strong passwords?",
+     "acceptedAnswer":{"@type":"Answer","text":"From personal photos to financial info, strong passwords help keep everything secure."}},
+    {"@type":"Question","name":"How do weak passwords lead to identity theft?",
+     "acceptedAnswer":{"@type":"Answer","text":"Reused or guessable passwords let attackers pivot across services and impersonate you."}},
+    {"@type":"Question","name":"How do strong passwords keep me in control of my accounts?",
+     "acceptedAnswer":{"@type":"Answer","text":"With strong, unique passwords and a password manager, only you decide who accesses your accounts."}},
+    {"@type":"Question","name":"Is a weak password like a cheap padlock?",
+     "acceptedAnswer":{"@type":"Answer","text":"Yes. A weak password is as ineffective as a flimsy lock—choose strength and stay safe."}}
+  ]
+}</script><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.cookie-script.com https://scripts.simpleanalyticscdn.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data: https://queue.simpleanalyticscdn.com; connect-src 'self' https://queue.simpleanalyticscdn.com;" id="csp-meta"><link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico"/><link rel="icon" type="image/png" href="images/favicon.png"/><script>if (!window.__APG_PRIVACY__) {
+      const preconnect1 = document.createElement('link');
+      preconnect1.rel = 'preconnect';
+      preconnect1.href = 'https://fonts.googleapis.com';
+      document.head.appendChild(preconnect1);
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Another Password Generator 🔑</title>
-  <meta name="description"
-    content="Generate strong and unique passwords online. Choose the length, character types and advanced options to create perfect passwords for you. No registration required, easy to use and completely free." />
-  <meta property="og:title" content="Another Password Generator" />
-  <meta property="og:description"
-    content="Generate strong and unique passwords online. Choose the length, character types and advanced options to create perfect passwords for you. No registration required, easy to use and completely free." />
-  <meta property="og:image" content="https://dr-wahrheit.github.io/another-password-generator/images/share.png" />
-  <meta property="og:url" content="https://dr-wahrheit.github.io/another-password-generator/" />
-  <meta property="og:type" content="website" />
-
-  <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.cookie-script.com https://www.clarity.ms https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://analytics.google.com;">
-
-  <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico" />
-  <link rel="icon" type="image/png" href="images/favicon.png" />
-  <meta name="theme-color" content="#222222" />
-  <script type="text/javascript" charset="UTF-8"
-    src="https://cdn.cookie-script.com/s/2d57038b0f2ca896ea0cdd9216ae0643.js"></script>
-  <script type="text/javascript">
-    (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
-      t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, "clarity", "script", "lezleveger");
-  </script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7JCSSW3HJK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-7JCSSW3HJK');
-  </script>
-<script defer src="runtime.bundle.js"></script><script defer src="index.bundle.js"></script></head>
-
-<body style="display: none">
-  <div id="notification" class="notification is-invisible">
-    <button class="delete"></button>
-    <p><strong>Password copied to clipboard!</strong></p>
-    <p><strong>Remember</strong>: Don't paste your password anywhere suspicious. For maximum security, consider using a
-      password manager to securely store your passwords.</p>
-  </div>
-
-  <div class="container">
-    <section class="section">
-      <div class="columns is-8 is-align-content-flex-start is-justify-content-center">
-        <!-- SETTINGS -->
-        <div class="column is-5">
-          <section class="is-relative box section pwd has-background-light">
-            <div class="">
-              <div id="pwd-container" class="pwd-container">
-
-                <div class="is-word-break-all">
-                  <div id="pwd-generated" class="pwd-generated"></div>
-                </div>
-              </div>
-
-
-            </div>
-            <div id="pwd-actions-box">
-              <div id="action-redo"
-                class="action redo is-clickable is-flex is-flex-direction-row is-align-items-center has-text-weight-bold">
-                <i class="fas fa-redo-alt"></i><span class="is-size-7">Refresh</span>
-              </div>
-              <div id="action-copy-to-clipboard"
-                class="action clipboard is-clickable is-flex is-flex-direction-row is-align-items-center has-text-weight-bold">
-                <i class="fas fa-clipboard"></i><span class="is-size-7">Copy</span>
-              </div>
-            </div>
-            <div id="pwd-strength-tagbox"><span id="pwd-strength-tag" class="is-size-7 px-3">strong</span></div>
-            <progress id="pwd-strength" class="progress" value="100" max="100"></progress>
-          </section>
-
-          <div id="pwd-type-selector-tab" class="tabs is-fullwidth">
-            <ul>
-              <li class="is-active"><a data-type="password">Password</a></li>
-              <li><a data-type="passphrase">Passphrase</a></li>
-            </ul>
-          </div>
-
-          <div id="pwd-settings-box" class="box">
-            <h4 class="subtitle is-4">
-              <i class="fas fa-cog"></i> Settings
-            </h4>
-
-            <div id="passphrase-settings" class="settings is-hidden">
-              <div class="columns is-vcentered">
-                <div class="column">Words</div>
-                <div class="column">
-                  <div class="columns is-vcentered">
-                    <div class="column">
-                      <input id="settings-passphrase-length" class="input" type="number"
-                        name="settings-passphrase-length" min="1" max="10" value="4" class="setting-element"
-                        placeholder="4" />
-                    </div>
-                    <div class="column is-three-fifths">
-                      <input id="settings-passphrase-length-range" type="range" name="settings-passphrase-length-range"
-                        min="1" max="10" value="4" step="1" class="setting-element" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="columns is-vcentered">
-                <div class="column">Separator</div>
-                <div class="column">
-                  <div class="columns is-vcentered">
-                    <div class="column">
-                      <input id="settings-passphrase-separator" class="input" type="text"
-                        name="settings-passphrase-separator" min="1" max="1" value="-" class="setting-element"
-                        placeholder="-" />
-                    </div>
-                    <div class="column is-three-fifths"></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="columns">
-                <div class="column py-1">
-                  <label class="checkbox">
-                    <input id="settings-passphrase-include-numbers" type="checkbox" class="setting-element" />
-                    <span class="toggle"></span>
-                    Include Numbers (0-9)
-                  </label>
-                </div>
-              </div>
-              <div class="columns">
-                <div class="column py-1">
-                  <label class="checkbox">
-                    <input id="settings-passphrase-capitalize" type="checkbox" class="setting-element" />
-                    <span class="toggle"></span>
-                    Capitalize
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            <div id="password-settings" class="settings">
-              <div class="columns is-vcentered">
-                <div class="column">Password Length</div>
-                <div class="column">
-
-                  <div class="columns is-vcentered">
-                    <div class="column">
-                      <input id="settings-password-length" class="input" type="number" name="settings-password-length"
-                        min="1" max="256" value="16" placeholder="16" class="setting-element" />
-                    </div>
-                    <div class="column is-three-fifths">
-                      <input id="settings-password-length-range" type="range" name="settings-password-length-range"
-                        min="1" max="256" value="16" step="1" class="setting-element" />
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-              <div id="password-settings-shortcut" class="columns is-gapless has-background-light">
-                <div class="column is-4">
-                  <label class="radio has-text-weight-bold p-4">
-                    <input type="radio" class="setting-pwd-mode" name="pwd-mode" value="all-characters" checked />
-                    All characters
-                  </label>
-                </div>
-                <div class="column is-4">
-                  <label class="radio has-text-weight-bold p-4">
-                    <input type="radio" class="setting-pwd-mode" name="pwd-mode" value="easy-to-read" />
-                    Easy to read
-                  </label>
-                </div>
-                <div class="column is-4">
-                  <label class="radio has-text-weight-bold p-4">
-                    <input type="radio" class="setting-pwd-mode" name="pwd-mode" value="easy-to-say" />
-                    Easy to say
-                  </label>
-                </div>
-              </div>
-
-              <div class="columns">
-                <div class="column py-1">
-                  <label class="checkbox">
-                    <input id="settings-allow-numbers" type="checkbox" class="setting-element" checked />
-                    <span class="toggle"></span>
-                    Allow Numbers (0-9)
-                  </label>
-                </div>
-              </div>
-              <div class="columns">
-                <div class="column py-1">
-                  <label class="checkbox">
-                    <input id="settings-allow-uppercase" type="checkbox" class="setting-element" checked />
-                    <span class="toggle"></span>
-                    Allow Uppercase (ABC)
-                  </label>
-                </div>
-              </div>
-              <div class="columns">
-                <div class="column py-1">
-                  <label class="checkbox">
-                    <input id="settings-allow-lowercase" type="checkbox" class="setting-element" checked />
-                    <span class="toggle"></span>
-                    Allow Lowercase (abc)
-                  </label>
-                </div>
-              </div>
-              <div class="columns">
-                <div class="column py-1">
-                  <label class="checkbox">
-                    <input id="settings-allow-symbols" type="checkbox" class="setting-element" checked />
-                    <span class="toggle"></span>
-                    Allow Symbols (<span id="settings-allow-symbols-list"></span>)
-                  </label>
-                </div>
-              </div>
-              <div class="columns">
-                <div class="column py-1">
-                  <label class="checkbox">
-                    <input id="settings-exclude-duplicate-characters" type="checkbox" class="setting-element" />
-                    <span class="toggle"></span>
-                    Exclude Duplicate Characters
-                  </label>
-                </div>
-              </div>
-              <div class="columns">
-                <div class="column py-1">
-                  <label class="checkbox">
-                    <input id="settings-exclude-similar-characters" type="checkbox" class="setting-element" />
-                    <span class="toggle"></span>
-                    Exclude Similar (iI1loO0)
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="column is-6 is-offset-1">
-          <div class="content">
-            <h1 class="">🔐 Stronger Passwords, One Click Away!</h1>
-            <h2 class="">Generate secure, unique passwords in seconds.</h2>
-            <h3 class="">Why Secure Passwords Matter?</h3>
-            <p>Your passwords are the keys to your online life. Weak passwords—like "password123" or "qwerty"—are
-              incredibly easy to crack, putting your personal data at risk. A strong password is your first line of
-              defense.</p>
-
-            <h3>🔎 Why Does This Matter?</h3>
-            <ul>
-              <li><strong>✅ Keep Hackers Out</strong> – Complex passwords take years to crack, keeping your accounts
-                safe.</li>
-              <li><strong>✅ Protect Your Data</strong> – From personal photos to financial info, strong passwords keep
-                everything secure.</li>
-              <li><strong>✅ Prevent Identity Theft</strong> – Weak passwords make you an easy target for fraud.</li>
-              <li><strong>✅ Stay in Control</strong> – With secure passwords, only <em>you</em> decide who accesses
-                your accounts.</li>
-            </ul>
-
-            <p><strong>Think of it this way:</strong> Would you use a cheap padlock to protect your valuables? A weak
-              password is just as useless. Choose strength. Stay safe.</p>
-
-            <h3>📌 Best Practices for Strong Passwords:</h3>
-            <ul>
-              <li>🔹 Use at least <strong>12-16 characters</strong> (longer is better).</li>
-              <li>🔹 Mix <strong>uppercase, lowercase, numbers, and symbols</strong>.</li>
-              <li>🔹 Avoid <strong>common words or personal info</strong> (no birthdays, names, or "password123").
-              </li>
-              <li>🔹 Consider using a <strong>passphrase</strong> – four or more random words are easy to remember but
-                hard to crack.</li>
-              <li>🔹 Use a <strong>password manager</strong> to keep track of your credentials securely.</li>
-            </ul>
-          </div>
-        </div>
-
-
-      </div>
-    </section>
-  </div>
-</body>
-
-</html>
+      const preconnect2 = document.createElement('link');
+      preconnect2.rel = 'preconnect';
+      preconnect2.href = 'https://fonts.gstatic.com';
+      preconnect2.crossOrigin = 'anonymous';
+      document.head.appendChild(preconnect2);
+    }</script><meta name="theme-color" content="#222222"/><script defer="defer" src="runtime.250b0043094912ce5089.js"></script><script defer="defer" src="vendors.ec6f4f032d6211686736.js"></script><script defer="defer" src="index.030f3f0a9fad247fdec7.js"></script></head><body class="is-invisible" style="display: none;"><noscript><style>body {
+        display: block !important;
+      }</style></noscript><div id="notification" class="notification is-invisible"><button class="delete"></button><p class="is-size-5"><strong>Password copied to clipboard!</strong></p><p class="mt-3"><strong>Remember</strong>: Don't paste your password anywhere suspicious. For maximum security, consider using a password manager to securely store your passwords.</p></div><div id="privacy-notification" class="notification is-warning is-invisible"><button class="delete"></button><p class="is-size-5"><strong><i class="las la-lock"></i> Privacy Mode Changed</strong></p><p class="mt-3">Reload the page to apply all privacy changes.</p><div class="buttons mt-4"><button id="privacy-reload-btn" class="button is-light"><span class="icon"><i class="las la-sync-alt"></i></span> <span>Reload Now</span></button> <button id="privacy-dismiss-btn" class="button is-light">Dismiss</button></div></div><div class="container"><section class="section"><div class="columns is-8 is-align-content-flex-start is-justify-content-center"><div class="column is-5"><section class="is-relative box section pwd has-background-light"><div class=""><div id="pwd-container" class="pwd-container"><div class="is-word-break-all"><div id="pwd-generated" class="pwd-generated"></div></div></div></div><div id="pwd-actions-box"><div id="action-redo" class="action redo is-clickable is-flex is-flex-direction-row is-align-items-center has-text-weight-bold"><i class="las la-redo-alt mr-1"></i><span class="is-size-7">Refresh</span></div><div id="action-copy-to-clipboard" class="action clipboard is-clickable is-flex is-flex-direction-row is-align-items-center has-text-weight-bold"><i class="las la-clipboard mr-1"></i><span class="is-size-7">Copy</span></div></div><div id="pwd-strength-tagbox"><span id="pwd-strength-tag" class="is-size-7 px-3">strong</span></div><div id="pwd-strength-cracktimebox" class="is-size-7 px-3"><i class="lar la-clock mr-1"></i>Crack time: <span id="pwd-strength-cracktime">0 minutes</span></div><progress id="pwd-strength" class="progress" value="100" max="100"></progress></section><div id="pwd-type-selector-tab" class="tabs is-fullwidth"><ul><li class="is-active"><a data-type="password">Password</a></li><li><a data-type="passphrase">Passphrase</a></li></ul></div><div id="pwd-settings-box" class="box"><h4 class="subtitle is-4"><i class="fas fa-cog"></i> Settings</h4><div id="passphrase-settings" class="settings is-hidden"><div class="columns is-vcentered"><div class="column">Words</div><div class="column"><div class="columns is-vcentered"><div class="column"><input id="settings-passphrase-length" class="input" type="number" name="settings-passphrase-length" min="1" max="10" value="4" class="setting-element" placeholder="4"/></div><div class="column is-three-fifths"><input id="settings-passphrase-length-range" type="range" name="settings-passphrase-length-range" min="1" max="10" value="4" step="1" class="setting-element"/></div></div></div></div><div class="columns is-vcentered"><div class="column">Separator</div><div class="column"><div class="columns is-vcentered"><div class="column"><input id="settings-passphrase-separator" class="input" name="settings-passphrase-separator" min="1" max="1" value="-" class="setting-element" placeholder="-"/></div><div class="column is-three-fifths"></div></div></div></div><div class="columns"><div class="column py-1"><label class="checkbox"><input id="settings-passphrase-include-numbers" type="checkbox" class="setting-element"/> <span class="toggle"></span> Include Numbers (0-9)</label></div></div><div class="columns"><div class="column py-1"><label class="checkbox"><input id="settings-passphrase-capitalize" type="checkbox" class="setting-element"/> <span class="toggle"></span> Capitalize</label></div></div></div><div id="password-settings" class="settings"><div class="columns is-vcentered"><div class="column">Password Length</div><div class="column"><div class="columns is-vcentered"><div class="column"><input id="settings-password-length" class="input" type="number" name="settings-password-length" min="1" max="256" value="16" placeholder="16" class="setting-element"/></div><div class="column is-three-fifths"><input id="settings-password-length-range" type="range" name="settings-password-length-range" min="1" max="256" value="16" step="1" class="setting-element"/></div></div></div></div><div id="password-settings-shortcut" class="columns is-gapless has-background-light"><div class="column is-4"><label class="radio has-text-weight-bold p-4"><input type="radio" class="setting-pwd-mode" name="pwd-mode" value="all-characters" checked="checked"/> All characters</label></div><div class="column is-4"><label class="radio has-text-weight-bold p-4"><input type="radio" class="setting-pwd-mode" name="pwd-mode" value="easy-to-read"/> Easy to read</label></div><div class="column is-4"><label class="radio has-text-weight-bold p-4"><input type="radio" class="setting-pwd-mode" name="pwd-mode" value="easy-to-say"/> Easy to say</label></div></div><div class="columns"><div class="column py-1"><label class="checkbox"><input id="settings-allow-numbers" type="checkbox" class="setting-element" checked="checked"/> <span class="toggle"></span> Allow Numbers (0-9)</label></div></div><div class="columns"><div class="column py-1"><label class="checkbox"><input id="settings-allow-uppercase" type="checkbox" class="setting-element" checked="checked"/> <span class="toggle"></span> Allow Uppercase (ABC)</label></div></div><div class="columns"><div class="column py-1"><label class="checkbox"><input id="settings-allow-lowercase" type="checkbox" class="setting-element" checked="checked"/> <span class="toggle"></span> Allow Lowercase (abc)</label></div></div><div class="columns"><div class="column py-1"><label class="checkbox"><input id="settings-allow-symbols" type="checkbox" class="setting-element" checked="checked"/> <span class="toggle"></span> Allow Symbols (<span id="settings-allow-symbols-list"></span>)</label></div></div><div class="columns"><div class="column py-1"><label class="checkbox"><input id="settings-exclude-duplicate-characters" type="checkbox" class="setting-element"/> <span class="toggle"></span> Exclude Duplicate Characters</label></div></div><div class="columns"><div class="column py-1"><label class="checkbox"><input id="settings-exclude-similar-characters" type="checkbox" class="setting-element"/> <span class="toggle"></span> Exclude Similar (iI1loO0)</label></div></div><hr><div class="columns"><div class="column py-1"><label class="checkbox"><input id="toggle-privacy" type="checkbox" class="setting-element"/> <span class="toggle"></span> <i class="las la-lock mr-1"></i>Privacy Mode</label><p class="help is-size-7 mt-1">Disables analytics, external fonts, and URL state</p></div></div></div></div></div><div class="column is-6 is-offset-1"><div class="content"><h1><span><i class="las la-shield-alt"></i> Secure Password Generator </span><span id="privacy-badge" class="tag is-success is-light ml-1" style="display:none"><i class="las la-lock mr-1"></i>Privacy Mode ON</span></h1><p class="lead">Stronger passwords, one click away.</p><h3 class="">Why Secure Passwords Matter?</h3><div class="faq-accordion"><details><summary><strong>Keep Hackers Out</strong> - Why does complexity matter?</summary><p>Complex passwords dramatically increase the search space, making brute-force attacks computationally expensive.</p></details><details><summary><strong>Protect Your Data</strong> - What am I protecting?</summary><p>From personal photos to financial info, strong passwords keep everything secure.</p></details><details><summary><strong>Prevent Identity Theft</strong> - How do weak passwords expose me?</summary><p>Reused or guessable passwords let attackers pivot across services and impersonate you.</p></details><details><summary><strong>Stay in Control</strong> - Who can access my accounts?</summary><p>With strong, unique passwords, only you decide who accesses your accounts.</p></details><details><summary><strong>Quick analogy</strong> - Is a weak password like a cheap padlock?</summary><p>Exactly. A weak password is as useless as a flimsy lock. Choose strength. Stay safe.</p></details></div><h3>Best Practices for Strong Passwords:</h3><ul><li>Use at least <strong>12-16 characters</strong> (longer is better).</li><li>Mix <strong>uppercase, lowercase, numbers, and symbols</strong>.</li><li>Avoid <strong>common words or personal info</strong> (no birthdays, names, or "password123").</li><li>Consider using a <strong>passphrase</strong> - four or more random words are easy to remember but hard to crack.</li><li>Use a <strong>password manager</strong> to keep track of your credentials securely.</li></ul><h3 id="how-it-works">How it works</h3><p>Passwords are generated locally via the Web Crypto API. No telemetry, no storage. You can also generate passphrases (diceware-style).</p></div></div></div></section></div></body></html>
